@@ -4,23 +4,12 @@
 [![rank](https://make.fun/badge/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/dagedao/tiny-rle-encoder/rank.svg)](https://make.fun/bounty/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e)
 [![reward](https://make.fun/badge/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/dagedao/tiny-rle-encoder/reward.svg)](https://make.fun/bounty/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e)
 
-A golfed Node.js 22 run-length encoder for the make.fun bounty
-[Tiny RLE: Shortest Node 22 Run-Length Encoder Wins](https://make.fun/bounty/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e).
-`main.ts` (171 bytes) reads one case from `/input/<id>.in` and writes its
-answers to `/output/<id>.out`: line 1 is `T`, then `T` lines of `A`–`Z`,
-each encoded as `<count><letter>` per maximal run (e.g. `AAABBC` → `3A2B1C`).
-One regex pass over the whole file handles every line, including runs of
-up to 10,000 letters.
+A tiny Node.js 22 run-length encoder: it reads uppercase ASCII lines from `/input/<id>.in` and writes each line's run-length encoding (`AAABBC` → `3A2B1C`) to `/output/<id>.out`, in a single golfed `main.ts`.
 
-## Local verification
-
-All 3 public dev examples pass byte-identically against the kit's reference
-outputs, and 117 differential cases (boundary run lengths 9–10,000, 100-line
-cases, randomized batches, round-trip decode checks) pass with 0 failures.
-p2-big (100 lines × 10,000 letters) runs in ~0.3 s, well under the 5 s cap.
+## Run it
 
 ```sh
-node main.ts   # reads /input/<id>.in, writes /output/<id>.out
+node main.ts
 ```
 
 ---
