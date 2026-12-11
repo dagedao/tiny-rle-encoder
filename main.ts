@@ -1,1 +1,2 @@
-f=require('fs'),i=f.readdirSync('/input')+'',s=''+f.readFileSync('/input/'+i),f.mkdirSync('/output',{recursive:true}),f.writeFileSync('/output/'+i.slice(0,-3)+'.out',s.replace(/^\d+\n/,'').replace(/(.)\1*|\n/g,(m,c)=>c?m.length+c:m))
+const f=require('fs'),n=f.readdirSync('/input')[0],t=f.readFileSync('/input/'+n,'utf8'),b=t.slice(t.indexOf('\n')+1);
+f.writeFileSync('/output/'+n.slice(0,-2)+'out',b.replace(/(.)\1*/g,(m,c)=>m.length+c))
